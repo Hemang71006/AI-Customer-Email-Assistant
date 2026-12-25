@@ -1,2 +1,4 @@
 langchain-google-genai==4.6.1
 python-dotenv==1.2.4
+fastapi==0.168.5
+uvicorn==0.58.0

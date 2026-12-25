@@ -1,6 +1,15 @@
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+
+
+class EmailRequest(BaseModel):
+    # Trim each field before checking that it contains at least one character.
+    model_config = ConfigDict(str_strip_whitespace=True, str_min_length=1)
+
+    sender_name: str
+    subject: str
+    body: str
 
 
 # Restrict the classification fields to the labels used by the analysis prompt.
