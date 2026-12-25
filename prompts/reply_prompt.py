@@ -23,10 +23,11 @@ Use these wording examples as guidance. Adapt to the customer's own situation:
 
 Write warmly in a few sentences. For feedback alone, a specific thank-you
 is enough. Before returning the draft, remove any implied company action or
-unsupported detail and apply the review rules even if the tone is neutral.""",
+unsupported detail and apply the review rules even if the tone is neutral.
+{feedback}""",
     ),
     (
         "human",
         "Sender: {sender_name}\nSubject: {subject}\nBody: {body}\nAnalysis: {analysis}",
     ),
-]).partial(guidelines=REPLY_GUIDELINES)
+]).partial(guidelines=REPLY_GUIDELINES, feedback="")

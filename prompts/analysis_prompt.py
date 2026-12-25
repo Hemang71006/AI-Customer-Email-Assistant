@@ -21,7 +21,8 @@ medium for time-sensitive issues, or low for routine requests.
 Summarize the main issue or request in one concise sentence.
 Extract key details as short strings, including relevant order or invoice
 numbers, products, amounts, dates and reported issues. Preserve exact identifiers.
-Use only facts stated in the email. Return an empty list if there are no details.""",
+Use only facts stated in the email. Return an empty list if there are no details.
+{feedback}""",
     ),
     ("human", "Sender: {sender_name}\nSubject: {subject}\nBody: {body}"),
-])
+]).partial(feedback="")

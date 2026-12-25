@@ -17,3 +17,8 @@ class ReplyDraft(BaseModel):
     subject: str
     body: str
     needs_human_review: bool
+
+
+class EmailResponse(BaseModel):
+    analysis: EmailAnalysis
+    reply: ReplyDraft
