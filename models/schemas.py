@@ -23,6 +23,8 @@ class EmailAnalysis(BaseModel):
 
 # Keep the internal review recommendation separate from the customer-facing text.
 class ReplyDraft(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, str_min_length=1)
+
     subject: str
     body: str
     needs_human_review: bool

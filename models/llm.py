@@ -1,6 +1,6 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from app.config import GEMINI_MODEL, GOOGLE_API_KEY
+from app.config import GEMINI_MODEL, GOOGLE_API_KEY, MAX_OUTPUT_TOKENS
 
 
 def get_llm() -> ChatGoogleGenerativeAI:
@@ -11,7 +11,9 @@ def get_llm() -> ChatGoogleGenerativeAI:
         raise ValueError("Set GEMINI_MODEL in .env before testing Gemini.")
 
     # Create a LangChain chat client for the selected Gemini model.
-    return ChatGoogleGenerativeAI(model=GEMINI_MODEL, api_key=GOOGLE_API_KEY)
+    return ChatGoogleGenerativeAI(
+        model=GEMINI_MODEL, api_key=GOOGLE_API_KEY, max_output_tokens=MAX_OUTPUT_TOKENS
+    )
 
 
 # Run the connection test only when this module is executed directly.

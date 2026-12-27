@@ -111,10 +111,7 @@ def main() -> None:
         except TimeoutError:
             print("Gemini timed out. Please try again later.")
             continue
-        except ValueError:
-            print("The generated response failed validation. Please try again.")
-            continue
-        except RuntimeError as error:
+        except (ValueError, RuntimeError) as error:
             print(f"Unable to process email: {error}")
             continue
 
